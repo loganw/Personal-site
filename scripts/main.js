@@ -1,1 +1,17 @@
-"use strict";var container=document.querySelectorAll(".panel")[0],vH=window.innerHeight,vW=window.innerWidth,dX=0,dY=0;window.addEventListener("deviceorientation",function(n){var e=n.gamma,t=n.beta;n.alpha;dX=3/135*-e,dY=4/135*t-2},!1),document.onmousemove=function(n){dX=2/vW*n.pageX-1,dY=2/vH*n.pageY-1},window.onresize=function(n){vH=window.innerHeight,vW=window.innerWidth};var count=0,divider=100,loopCount=Math.round(2*Math.PI*divider),pX=dX,pY=dY;function render(){loopCount<=++count&&(count=0);container.offsetWidth,container.offsetHeight;var n=pX+(dX-pX)/50,e=pY+(dY-pY)/50;pX=n,pY=e;var t=Math.sqrt(n*n+e*e),o=Math.cos(count/divider);setTransform(container,"rotateY("+(12*n+2.5*o)+"deg)rotateX("+(-6*e+5*o)+"deg)rotateZ("+o/2+"deg)translateZ("+-50*t+"px)")}function setTransform(n,e){n.style.webkitTransform=e,n.style.MozTransform=e,n.style.msTransform=e,n.style.OTransform=e,n.style.transform=e}window.requestAnimFrame=window.requestAnimationFrame||window.webkitRequestAnimationFrame||window.mozRequestAnimationFrame||function(n){window.setTimeout(n,1e3/60)},function n(){requestAnimFrame(n),render()}();
+const card = document.querySelector('main');
+const tilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+function resetCard() {
+  card.style.transform = '';
+}
+
+window.addEventListener('pointermove', event => {
+  if (!tilt.matches || event.pointerType === 'touch') return;
+  const x = event.clientX / innerWidth - 0.5;
+  const y = event.clientY / innerHeight - 0.5;
+  card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`;
+});
+
+document.documentElement.addEventListener('pointerleave', resetCard);
+window.addEventListener('blur', resetCard);
+tilt.addEventListener('change', resetCard);

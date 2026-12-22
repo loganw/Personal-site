@@ -1,189 +1,83 @@
-* {
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box
-}
-
-body,
-html {
-  width: 100%;
-  height: 100%;
-  overflow: hidden
-}
-
-html {
-  font-size: 62.5%
-}
+* { box-sizing: border-box; }
 
 body {
-  font-family: Courier New, Courier, Lucida Sans Typewriter, Lucida Typewriter, monospace;
-  font-size: 1.5em;
-  font-weight: 300;
-  line-height: 1.6;
-  -webkit-perspective: 600px;
-  -webkit-animation: colorchange 30s infinite;
-  animation: colorchange 30s infinite
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: #ff5954;
+  color: #af2528;
+  font: 1rem/1.5 "Courier New", monospace;
+  perspective: 70rem;
 }
 
-@-webkit-keyframes colorchange {
-
-  0%,
-  10% {
-    background: #ff5254;
-    color: #ff5254
-  }
-
-  25% {
-    background: #27ae60;
-    color: #27ae60
-  }
-
-  75% {
-    background: #778beb;
-    color: #778beb
-  }
-
-  to {
-    background: #ff5254;
-    color: #ff5254
-  }
+@keyframes palette {
+  0%, 100% { background-color: #ff5954; color: #af2528; }
+  33% { background-color: #30b480; color: #006748; }
+  67% { background-color: #7c90ff; color: #394eb5; }
 }
 
-@keyframes colorchange {
-
-  0%,
-  10% {
-    background: #ff5254;
-    color: #ff5254
-  }
-
-  25% {
-    background: #27ae60;
-    color: #27ae60
-  }
-
-  75% {
-    background: #778beb;
-    color: #778beb
-  }
-
-  to {
-    background: #ff5254;
-    color: #ff5254
-  }
+@media (prefers-reduced-motion: no-preference) {
+  body { animation: palette 36s ease-in-out infinite; }
 }
 
-h1,
-h2 {
-  margin-top: 0;
-  margin-bottom: 2rem;
-  font-weight: 300
+main {
+  width: min(100%, 31rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 7vw, 3rem);
+  background: white;
+  box-shadow: 0 1px 2px #0001, 0 1.25rem 3rem -1rem #27162330;
+  overflow-wrap: anywhere;
+  transform-style: preserve-3d;
+  transition: transform 450ms ease-out;
 }
 
 h1 {
-  font-size: 4rem;
-  line-height: 1.2;
-  font-size: 40px;
-  line-height: 1.3em;
-  -webkit-transform: translateZ(40px);
-  transform: translateZ(40px)
-}
-
-h1,
-h2 {
-  letter-spacing: -.1rem
-}
-
-h2 {
-  font-size: 3.6rem;
-  line-height: 1.25;
-  font-size: 20px;
-  line-height: 1.5em;
-  -webkit-transform: translateZ(30px);
-  transform: translateZ(30px)
-}
-
-ul {
-  padding: 0;
   margin: 0;
-  -webkit-transform: translateZ(20px);
-  transform: translateZ(20px)
+  font-size: clamp(1.65rem, 8.5vw, 3rem);
+  font-weight: normal;
+  line-height: 1.15;
+  letter-spacing: -.055em;
+  transform: translateZ(.8rem);
 }
 
-ul li {
-  list-style: none;
-  display: inline-block;
-  /* margin: 0 8px */
-  margin: 0;
+p {
+  margin: .6rem 0 0;
+  font-size: clamp(.875rem, 4.5vw, 1.25rem);
+  letter-spacing: -.035em;
 }
 
-ul li:first-child {
-  margin-left: -8px;
-}
-
-ul li:last-child {
-  margin-right: 0
-}
-
-@media screen and (max-width:500px) {
-  ul li {
-    display: block;
-    margin: 20px 0
-  }
-
-  ul li:last-child {
-    margin-bottom: 0
-  }
-}
-
-h1,
-h2,
-ul {
-  -webkit-transition: -webkit-transform 2s ease-out;
-  transition: -webkit-transform 2s ease-out;
-  transition: transform 2s ease-out;
-  transition: transform 2s ease-out, -webkit-transform 2s ease-out
-}
-
-a {
-  padding: 8px;
-  /* margin-left: -8px */
-  /* margin-right: -4px */
-}
-
-.job,
-a {
-  /* margin-right: -8px */
-}
-
-.container {
-  height: 100%;
-  padding: 5px;
-  margin: 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
+footer, nav {
   display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center
+  flex-wrap: wrap;
 }
 
-.panel {
-  width: auto;
-  padding: 40px;
-  background: #fff;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  -webkit-transform-style: preserve-3d;
-  transform-style: preserve-3d
+footer {
+  justify-content: space-between;
+  margin-top: clamp(2rem, 10vw, 4rem);
+  gap: .5rem;
 }
 
-.panel a {
-  color: inherit
+nav {
+  column-gap: clamp(.875rem, 4vw, 1.625rem);
+  font-size: clamp(.875rem, 4vw, 1rem);
 }
 
-.panel a:hover {
-  background: #333
+a {
+  color: inherit;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+nav a { line-height: 2.75rem; }
+nav a:last-child { min-width: 2.75rem; margin-inline: -.75rem; text-align: center; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid; outline-offset: 4px; }
+svg { width: clamp(2rem, 11vw, 3.75rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  main { transition: none; }
 }
